@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake Currency Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="bg-overlay"></div>
+
+<nav class="navbar">
+    <div class="logo">Fake Currency Detection Using AI</div>
+    <div class="nav-links">
+        <a href="#guide">Guide</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#instructions">Instructions</a>
+        <a href="#detect">Detection</a>
+        <a href="#team">Team</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="badge">Deep Learning • RGB + UV • MobileNetV2</span>
+        <h1>Fake Currency Detection using UV + Multi-Scale MobileNetV2 CNN</h1>
+        <p>
+            An advanced hybrid multi-modal AI system for detecting real and fake currency notes
+            using RGB images, UV images and automatically extracted security patches.
+        </p>
+        <a href="#detect" class="hero-btn">Start Detection</a>
+    </div>
+</section>
+
+<section id="guide" class="section glass-section">
+    <h2>Project Guide</h2>
+
+    <div class="guide-card">
+        <img src="{{ url_for('static', filename='guide.jpg') }}" alt="Guide Photo">
+
+        <div class="guide-info">
+            <h3>Dr. Rupali Pathak</h3>
+            <h4>Associate Professor – Department of Computer Science & Engineering</h4>
+
+            <p>
+                Dr. Rupali Pathak is a senior academician in Computer Science & Engineering
+                with 25 years of teaching experience. Her specialization includes Image Processing,
+                Artificial Intelligence and Machine Learning.
+            </p>
+
+            <div class="guide-grid">
+                <div><b>Department:</b> CSE</div>
+                <div><b>Experience:</b> 25 Years</div>
+                <div><b>Expertise:</b> AI, ML, Image Processing</div>
+                <div><b>Research:</b> 6 International Papers, 2 Book Chapters</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slider-section">
+    <div class="slider-track">
+        <div class="slide">Guide: Dr. Rupali Pathak</div>
+        <div class="slide">Group Head: Kartikeya Prajapati</div>
+        <div class="slide">Member: Kumkum Mangre</div>
+        <div class="slide">Member: Prafull Modi</div>
+        <div class="slide">Member: Prerna Pawar</div>
+        <div class="slide">RGB + UV + Auto Patch Detection</div>
+    </div>
+</section>
+<section id="instructions" class="section glass-section">
+    <h2>Image Capture Instructions</h2>
+    <p class="section-subtitle">
+        Follow these instructions for accurate fake currency detection results.
+    </p>
+
+    <div class="instruction-grid">
+        <div class="instruction-card">
+            <h3>Camera Quality</h3>
+            <p>Use a good quality mobile camera. Avoid blurry, shaky, or low-resolution images.</p>
+        </div>
+
+        <div class="instruction-card">
+            <h3>Proper Angle</h3>
+            <p>Capture the note from the top view. Keep the camera parallel to the currency note.</p>
+        </div>
+
+        <div class="instruction-card">
+            <h3>White Background</h3>
+            <p>Place the note on a clean white background so that note edges and security features are clearly visible.</p>
+        </div>
+
+        <div class="instruction-card">
+            <h3>Full Note Visible</h3>
+            <p>Make sure the complete note is visible. Do not crop corners or hide any part of the note.</p>
+        </div>
+
+        <div class="instruction-card">
+            <h3>UV Light Focus</h3>
+            <p>For UV images, focus the UV light properly on the note. Hidden security marks should be clearly visible.</p>
+        </div>
+
+        <div class="instruction-card">
+            <h3>Avoid Reflections</h3>
+            <p>Avoid flash glare, shadows, overexposure, and reflections while capturing RGB and UV images.</p>
+        </div>
+    </div>
+</section>
+
+<section id="architecture" class="section glass-section">
+    <h2>Hybrid Currency Detection Architecture</h2>
+    <p class="section-subtitle">
+        RGB branch, UV branch and Patch branch extract features using MobileNetV2.
+        Features are fused and classified as Real or Fake.
+    </p>
+
+    <div class="architecture-box">
+        <img src="/static/architecture.jpeg" alt="Architecture Diagram" class="architecture-img">
+    </div>
+</section>
+
+<section id="detect" class="section detect-section">
+    <div class="detect-card">
+        <h2>AI Currency Verification</h2>
+        <p class="section-subtitle">
+            Upload only RGB and UV full note images. The system automatically extracts important patches.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-grid">
+                <div class="upload-box">
+                    <label>Upload RGB Full Note Image</label>
+                    <input type="file" name="rgb" accept="image/*" multiple required>
+                    <small>Select exactly 2 RGB images</small>
+                </div>
+
+                <div class="upload-box">
+                    <label>Upload UV Full Note Image</label>
+                    <input type="file" name="uv" accept="image/*" multiple required>
+                    <small>Select exactly 2 UV images</small>
+                </div>
+            </div>
+
+            <button type="submit">Detect Currency</button>
+        </form>
+
+        {% if final_result %}
+        <div class="result {% if final_result == 'REAL' %}real{% else %}fake{% endif %}">
+            <h2>Final Result: {{ final_result }}</h2>
+            <p>Final Confidence: {{ "%.2f"|format(final_confidence) }}%</p>
+            <p>Average Score: {{ "%.4f"|format(avg_score) }}%</p>
+           
+        </div>
+
+        <div class="patch-table">
+            <h3>Auto Patch-wise Prediction</h3>
+
+            <table>
+                <tr>
+                    <th>Input Combination</th>
+                    <th>Patch Region</th>
+                    <th>Result</th>
+                    <th>Confidence</th>
+                    <th>Score</th>
+                </tr>
+
+                {% for p in patch_results %}
+                <tr>
+                    <th>Test No.</th>
+                    <td>RGB + UV + {{ p.type }}</td>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.result }}</td>
+                    <td>{{ "%.2f"|format(p.confidence) }}%</td>
+                    <td>{{ "%.4f"|format(p.score) }}</td>
+                    <td>{{ p.test_no }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        <button type="button" class="clear-btn" onclick="clearResults()">Clear Result</button>
+        {% endif %}
+    </div>
+</section>
+
+<section id="team" class="section glass-section">
+    <h2>Project Team</h2>
+
+    <div class="team-grid">
+        <div class="team-card head">
+            <h3>Kartikeya Prajapati</h3>
+            <p>Group Head</p>
+        </div>
+
+        <div class="team-card">
+            <h3>Kumkum Mangre</h3>
+            <p>Team Member</p>
+        </div>
+
+        <div class="team-card">
+            <h3>Prafull Modi</h3>
+            <p>Team Member</p>
+        </div>
+
+        <div class="team-card">
+            <h3>Prerna Pawar</h3>
+            <p>Team Member</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Fake Currency Detection using UV + Multi-Scale MobileNetV2 CNN</p>
+</footer>
+<script>
+function clearResults() {
+    const resultBox = document.querySelector(".result");
+    const patchTable = document.querySelector(".patch-table");
+    const clearBtn = document.querySelector(".clear-btn");
+
+    if (resultBox) resultBox.style.display = "none";
+    if (patchTable) patchTable.style.display = "none";
+    if (clearBtn) clearBtn.style.display = "none";
+}
+</script>
+</body>
+</html>
