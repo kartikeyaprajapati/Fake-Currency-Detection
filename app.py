@@ -106,7 +106,7 @@ def predict_batch(rgb_img, uv_img, patches):
 
     predictions = model.predict(
         [rgb_batch, uv_batch, patch_batch],
-        batch_size=1,
+        batch_size=count,
         verbose=0
     )
 
