@@ -43,6 +43,17 @@ def load_image_from_file(file, size=None):
 
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
+    # Large phone photos ko pehle chhota karein (memory bachane ke liye)
+    h, w = img.shape[:2]
+    max_side = 1024
+    scale = max_side / max(h, w)
+    if scale < 1:
+        img = cv2.resize(
+            img,
+            (int(w * scale), int(h * scale)),
+            interpolation=cv2.INTER_AREA
+        )
+
     if size is not None:
         img = cv2.resize(img, size)
 
